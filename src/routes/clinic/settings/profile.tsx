@@ -16,7 +16,8 @@ const schema = z.object({
   operating_hours: z.string().max(300).default(""),
   persona_extra: z.string().max(2000).default(""),
 });
-type Form = z.infer<typeof schema>;
+type Form = z.output<typeof schema>;
+type FormInput = z.input<typeof schema>;
 
 export function ProfileSettings() {
   const tid = useTenantId();
@@ -41,7 +42,7 @@ function ProfileForm({ tid }: { tid: string }) {
     handleSubmit,
     reset,
     formState: { errors, isDirty },
-  } = useForm<Form>({ resolver: zodResolver(schema) });
+  } = useForm<FormInput, unknown, Form>({ resolver: zodResolver(schema) });
 
   useEffect(() => {
     if (query.data) {

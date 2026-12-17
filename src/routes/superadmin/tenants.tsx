@@ -17,7 +17,8 @@ const schema = z.object({
   locale: z.string().default("id-ID"),
   plan: z.string().default("starter"),
 });
-type Form = z.infer<typeof schema>;
+type Form = z.output<typeof schema>;
+type FormInput = z.input<typeof schema>;
 
 export function Tenants() {
   const qc = useQueryClient();
@@ -97,7 +98,7 @@ export function Tenants() {
 
 function CreateTenantModal({ onClose }: { onClose: () => void }) {
   const qc = useQueryClient();
-  const { register, handleSubmit, formState: { errors } } = useForm<Form>({
+  const { register, handleSubmit, formState: { errors } } = useForm<FormInput, unknown, Form>({
     resolver: zodResolver(schema),
     defaultValues: { timezone: "Asia/Jakarta", locale: "id-ID", plan: "starter" },
   });

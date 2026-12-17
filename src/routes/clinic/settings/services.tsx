@@ -24,7 +24,8 @@ const schema = z.object({
   deposit_required: z.boolean().default(false),
   deposit_amount_cents: z.coerce.number().int().nonnegative().nullable().default(null),
 });
-type Form = z.infer<typeof schema>;
+type Form = z.output<typeof schema>;
+type FormInput = z.input<typeof schema>;
 
 export function ServicesSettings() {
   const tid = useTenantId();
@@ -157,7 +158,7 @@ export function ServicesTable({ tenantId }: { tenantId: string }) {
 function ServiceModal({ tenantId, service, onClose }: { tenantId: string; service: Service | null; onClose: () => void }) {
   const qc = useQueryClient();
   const isEdit = !!service;
-  const { register, handleSubmit, formState: { errors } } = useForm<Form>({
+  const { register, handleSubmit, formState: { errors } } = useForm<FormInput, unknown, Form>({
     resolver: zodResolver(schema),
     defaultValues: service
       ? { ...service }
